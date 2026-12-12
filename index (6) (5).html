@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание 7В</title>
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Расписание 7В">
+
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="shortcut icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <style>
+        :root {
+            --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --theme-speed: 0.18s;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-2: #f1f5f9;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: rgba(203, 213, 225, 0.85);
+            --accent: #4f46e5;
+            --accent-soft: rgba(79, 70, 229, 0.12);
+            --accent-text: #4f46e5;
+            --meal-bg: rgba(245, 158, 11, 0.12);
+            --meal-border: rgba(245, 158, 11, 0.35);
+            --meal-text: #92400e;
+            --meal-badge: rgba(245, 158, 11, 0.22);
+            --event-bg: rgba(168, 85, 247, 0.12);
+            --event-border: rgba(168, 85, 247, 0.35);
+            --event-text: #6b21a8;
+            --event-badge: rgba(168, 85, 247, 0.22);
+            --canteen-bg: rgba(16, 185, 129, 0.14);
+            --canteen-text: #047857;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        html.dark {
+            --bg: #020617;
+            --surface: #0f172a;
+            --surface-2: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: rgba(30, 41, 59, 0.95);
+            --accent: #4f46e5;
+            --accent-soft: rgba(99, 102, 241, 0.18);
+            --accent-text: #818cf8;
+            --meal-bg: rgba(245, 158, 11, 0.15);
+            --meal-border: rgba(245, 158, 11, 0.35);
+            --meal-text: #fde68a;
+            --meal-badge: rgba(245, 158, 11, 0.24);
+            --event-bg: rgba(168, 85, 247, 0.15);
+            --event-border: rgba(168, 85, 247, 0.35);
+            --event-text: #e9d5ff;
+            --event-badge: rgba(168, 85, 247, 0.24);
+            --canteen-bg: rgba(16, 185, 129, 0.16);
+            --canteen-text: #34d399;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-pop: 0 6px 16px rgba(0, 0, 0, 0.32);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background-color var(--theme-speed) var(--theme-ease), color var(--theme-speed) var(--theme-ease);
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .grade-box {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #6366f1, #9333ea);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.25);
+            flex-shrink: 0;
+        }
+
+        .title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text);
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-top: 0.125rem;
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .clock-pill {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-size: 0.875rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            box-shadow: var(--shadow-sm);
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                border-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease),
+                box-shadow var(--theme-speed) var(--theme-ease);
+        }
+
+        .icon-btn {
+            padding: 0.625rem;
+            border-radius: 0.75rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition:
+                transform 0.12s ease,
+                background-color var(--theme-speed) var(--theme-ease),
+                border-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease),
+                box-shadow var(--theme-speed) var(--theme-ease);
+        }
+
+        .icon-btn:active { transform: scale(0.95); }
+        .icon-btn svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            transition: color var(--theme-speed) var(--theme-ease), transform var(--theme-speed) var(--theme-ease);
+        }
+
+        .sun-icon { display: none; color: #fbbf24; }
+        .moon-icon { display: block; color: #4f46e5; }
+        html.dark .sun-icon { display: block; }
+        html.dark .moon-icon { display: none; }
+
+        .banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 52%, #6b21a8 100%);
+            color: #ffffff;
+            padding: 1.25rem;
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.22);
+        }
+
+        .glow-top {
+            position: absolute;
+            right: -2rem;
+            top: -2rem;
+            width: 9rem;
+            height: 9rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.12);
+            filter: blur(24px);
+            pointer-events: none;
+        }
+
+        .glow-bottom {
+            position: absolute;
+            left: -2rem;
+            bottom: -2.5rem;
+            width: 8rem;
+            height: 8rem;
+            border-radius: 9999px;
+            background: rgba(192, 132, 252, 0.22);
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        .banner-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .banner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #34d399;
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        .room-pill {
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: #fbbf24;
+            color: #0f172a;
+        }
+
+        .banner-title {
+            font-size: 1.375rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-top: 0.25rem;
+        }
+
+        .banner-sub {
+            font-size: 0.875rem;
+            color: rgba(224, 231, 255, 0.92);
+            font-weight: 500;
+        }
+
+        .timer-box {
+            margin-top: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .timer-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .timer-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #c7d2fe;
+            font-weight: 600;
+        }
+
+        .timer-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #6ee7b7, #5eead4);
+            transition: width 0.5s ease;
+        }
+
+        .settings-card {
+            border-radius: 1rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            box-shadow: var(--shadow-pop);
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                border-color var(--theme-speed) var(--theme-ease),
+                box-shadow var(--theme-speed) var(--theme-ease);
+        }
+
+        .settings-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .settings-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text);
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .done-btn {
+            background: none;
+            border: none;
+            color: var(--accent-text);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 540px) {
+            .settings-grid { grid-template-columns: 1fr; }
+        }
+
+        .pref-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .pref-field label {
+            font-weight: 600;
+            color: var(--muted);
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .pref-field select {
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.75rem;
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                border-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.375rem;
+            padding: 0.375rem;
+            border-radius: 1rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                border-color var(--theme-speed) var(--theme-ease),
+                box-shadow var(--theme-speed) var(--theme-ease);
+        }
+
+        .tab-btn {
+            border: none;
+            background-color: transparent;
+            color: var(--muted);
+            padding: 0.5rem 0.25rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease),
+                box-shadow var(--theme-speed) var(--theme-ease);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+        }
+
+        .today-dot {
+            width: 0.35rem;
+            height: 0.35rem;
+            border-radius: 9999px;
+            background-color: #6366f1;
+            transition: background-color var(--theme-speed) var(--theme-ease);
+        }
+
+        .tab-btn.active .today-dot {
+            background-color: #fde047;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .card {
+            border-radius: 1rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-card);
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease,
+                background-color var(--theme-speed) var(--theme-ease),
+                border-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease),
+                box-shadow var(--theme-speed) var(--theme-ease);
+        }
+
+        .card.active-now {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft), 0 8px 18px rgba(79, 70, 229, 0.14);
+        }
+
+        .card.past-item {
+            opacity: 0.6;
+        }
+
+        .card.meal {
+            background-color: var(--meal-bg);
+            border-color: var(--meal-border);
+        }
+
+        .card.event {
+            background-color: var(--event-bg);
+            border-color: var(--event-border);
+        }
+
+        .card-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .num-badge {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 0.75rem;
+            background-color: var(--surface-2);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .card.active-now .num-badge {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .card.active-now .num-badge span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .num-badge strong {
+            font-size: 0.875rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .num-badge span {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 0.125rem;
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .meal-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--meal-badge);
+            color: var(--meal-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .event-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--event-badge);
+            color: var(--event-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 0.9375rem;
+            color: var(--text);
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .now-chip {
+            padding: 0.125rem 0.45rem;
+            border-radius: 9999px;
+            background-color: #10b981;
+            color: #ffffff;
+            font-size: 0.625rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .card.meal .card-title { color: var(--meal-text); }
+        .card.event .card-title { color: var(--event-text); }
+
+        .card-time {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            font-variant-numeric: tabular-nums;
+            margin-top: 0.125rem;
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .card.meal .card-time { color: var(--meal-text); opacity: 0.85; }
+        .card.event .card-time { color: var(--event-text); opacity: 0.85; }
+
+        .card-teacher {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.125rem;
+            transition: color var(--theme-speed) var(--theme-ease);
+        }
+
+        .canteen-tag {
+            display: inline-block;
+            margin-top: 0.375rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            background-color: var(--canteen-bg);
+            color: var(--canteen-text);
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .room-tag {
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: var(--surface-2);
+            color: var(--text);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition:
+                background-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .card.active-now .room-tag {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .card.meal .room-tag {
+            background-color: var(--meal-badge);
+            color: var(--meal-text);
+        }
+
+        .card.event .room-tag {
+            background-color: var(--event-badge);
+            color: var(--event-text);
+        }
+
+        .footer {
+            margin-top: 0.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6875rem;
+            color: var(--muted);
+            transition:
+                border-color var(--theme-speed) var(--theme-ease),
+                color var(--theme-speed) var(--theme-ease);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="grade-box">7в</div>
+                <div>
+                    <h1 class="title">Расписание уроков</h1>
+                    <p class="subtitle">2 смена • <span id="current-date-label">Загрузка...</span></p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="clock-pill" id="live-clock">00:00:00</div>
+
+                <button type="button" onclick="toggleSettings()" aria-label="Настройки подгрупп" class="icon-btn" title="Выбрать свои подгруппы">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="toggleTheme()" aria-label="Сменить тему" class="icon-btn" title="Светлая / Тёмная тема">
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section id="status-banner" class="banner">
+            <div class="glow-top"></div>
+            <div class="glow-bottom"></div>
+
+            <div class="banner-inner">
+                <div class="banner-top">
+                    <span class="status-badge">
+                        <span class="dot"></span>
+                        <span id="status-badge-text">Статус дня</span>
+                    </span>
+                    <span id="status-room-badge" class="room-pill hidden">Каб. —</span>
+                </div>
+
+                <div>
+                    <h2 id="status-title" class="banner-title">Загрузка расписания...</h2>
+                    <p id="status-subtitle" class="banner-sub">Определяем текущее время</p>
+                </div>
+
+                <div id="status-timer-box" class="timer-box">
+                    <div class="timer-row">
+                        <span id="timer-label" class="timer-label">Осталось:</span>
+                        <span id="timer-value" class="timer-val">--:--</span>
+                    </div>
+                    <div id="progress-container" class="progress-track hidden">
+                        <div id="progress-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings-panel" class="settings-card hidden">
+            <div class="settings-top">
+                <h3 class="settings-title">Мои подгруппы (сохраняются)</h3>
+                <button type="button" onclick="toggleSettings()" class="done-btn">Готово</button>
+            </div>
+
+            <div class="settings-grid">
+                <div class="pref-field">
+                    <label for="pref-trud">Труд (Пн):</label>
+                    <select id="pref-trud" onchange="savePreferences()">
+                        <option value="all">Обе группы</option>
+                        <option value="larionov">Ларионов В.Н. (140)</option>
+                        <option value="kryzhanovskaya">Крыжановская Т.А. (141)</option>
+                    </select>
+                </div>
+
+                <div class="pref-field">
+                    <label for="pref-english">Англ. язык:</label>
+                    <select id="pref-english" onchange="savePreferences()">
+                        <option value="all">Обе группы</option>
+                        <option value="borzenko">Борзенко Ю.С. (221.1)</option>
+                        <option value="gadzhieva">Гаджиева З.Г. (306)</option>
+                    </select>
+                </div>
+
+                <div class="pref-field">
+                    <label for="pref-info">Информатика:</label>
+                    <select id="pref-info" onchange="savePreferences()">
+                        <option value="all">Обе группы</option>
+                        <option value="ostroumova">Остроумова О.В. (327)</option>
+                        <option value="klyuchnikova">Ключникова Л.М. (329)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <nav class="tabs" id="day-tabs"></nav>
+        <main id="schedule-list" class="list"></main>
+
+        <footer class="footer">
+            <span>7в класс • Вторая смена</span>
+        </footer>
+    </div>
+
+    <script>
+        const SCHEDULE_DATA = {
+            1: {
+                short: 'Пн',
+                full: 'Понедельник',
+                items: [
+                    { type: 'meal', start: '13:15', end: '13:30', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 7, start: '13:30', end: '14:05', subject: 'Разговоры о важном', teacher: 'Борзенко', room: '' },
+                    { type: 'lesson', num: 8, start: '14:10', end: '14:50', subject: 'История', teacher: 'Колтышева Е.Н.', room: '324' },
+                    { type: 'lesson', num: 9, start: '15:00', end: '15:40', subject: 'Алгебра', teacher: 'Расулов Р.А.', room: '319.1', canteen: '15:35–15:50 столовая' },
+                    {
+                        type: 'lesson', num: 10, start: '15:50', end: '16:30', subject: 'Труд', splitKey: 'trud',
+                        groups: {
+                            larionov: { teacher: 'Ларионов В.Н.', room: '140' },
+                            kryzhanovskaya: { teacher: 'Крыжановская Т.А.', room: '141' }
+                        }
+                    },
+                    {
+                        type: 'lesson', num: 11, start: '16:40', end: '17:20', subject: 'Труд', splitKey: 'trud',
+                        groups: {
+                            larionov: { teacher: 'Ларионов В.Н.', room: '140' },
+                            kryzhanovskaya: { teacher: 'Крыжановская Т.А.', room: '141' }
+                        }
+                    },
+                    { type: 'lesson', num: 12, start: '17:25', end: '18:05', subject: 'ИЗО', teacher: 'Зозуля О.В.', room: '330' },
+                    { type: 'lesson', num: 13, start: '18:10', end: '18:50', subject: 'Физ.культ.', teacher: 'Шахова Е.А.', room: '100' }
+                ]
+            },
+            2: {
+                short: 'Вт',
+                full: 'Вторник',
+                items: [
+                    { type: 'lesson', num: 7, start: '13:25', end: '14:05', subject: 'География', teacher: 'Марченко Е.В.', room: '203с' },
+                    { type: 'meal', start: '14:00', end: '14:15', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 8, start: '14:15', end: '14:55', subject: 'История', teacher: 'Колтышева Е.Н.', room: '324' },
+                    { type: 'lesson', num: 9, start: '15:05', end: '15:45', subject: 'Геометрия', teacher: 'Расулов Р.А.', room: '319.1', canteen: '15:40–15:55 столовая' },
+                    { type: 'lesson', num: 10, start: '15:55', end: '16:35', subject: 'Рус. язык', teacher: 'Ендураева В.С.', room: '326' },
+                    { type: 'lesson', num: 11, start: '16:45', end: '17:25', subject: 'Музыка', teacher: 'Мельникова А.В.', room: '317' },
+                    { type: 'lesson', num: 12, start: '17:30', end: '18:10', subject: 'Физика', teacher: 'Артамонова О.М.', room: '219' },
+                    { type: 'lesson', num: 13, start: '18:15', end: '18:55', subject: 'ЭК рус.яз', teacher: 'Ендураева В.С.', room: '326' }
+                ]
+            },
+            3: {
+                short: 'Ср',
+                full: 'Среда',
+                items: [
+                    { type: 'lesson', num: 7, start: '13:00', end: '13:40', subject: 'ВиС', teacher: 'Расулов Р.А.', room: '319.1' },
+                    { type: 'meal', start: '13:35', end: '13:50', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 8, start: '13:50', end: '14:30', subject: 'Рус. язык', teacher: 'Ендураева В.С.', room: '326' },
+                    { type: 'event', start: '14:35', end: '14:55', title: 'Классный час (2 смена)', room: '221.1', teacher: '' },
+                    { type: 'lesson', num: 9, start: '15:00', end: '15:40', subject: 'Литерат', teacher: 'Ендураева В.С.', room: '326', canteen: '15:35–15:50 столовая' },
+                    { type: 'lesson', num: 10, start: '15:50', end: '16:30', subject: 'Физика', teacher: 'Артамонова О.М.', room: '221' },
+                    { type: 'lesson', num: 11, start: '16:40', end: '17:20', subject: 'Алгебра', teacher: 'Расулов Р.А.', room: '319.1' },
+                    {
+                        type: 'lesson', num: 12, start: '17:30', end: '18:10', subject: 'Англ. яз', splitKey: 'english',
+                        groups: {
+                            borzenko: { teacher: 'Борзенко Ю.С.', room: '221.1' },
+                            gadzhieva: { teacher: 'Гаджиева З.Г.', room: '306' }
+                        }
+                    },
+                    { type: 'lesson', num: 13, start: '18:15', end: '18:55', subject: 'Физ.культ.', teacher: 'Шахова Е.А.', room: '204с' }
+                ]
+            },
+            4: {
+                short: 'Чт',
+                full: 'Четверг',
+                items: [
+                    {
+                        type: 'lesson', num: 7, start: '13:00', end: '13:40', subject: 'Англ. яз', splitKey: 'english',
+                        groups: {
+                            borzenko: { teacher: 'Борзенко Ю.С.', room: '221.1' },
+                            gadzhieva: { teacher: 'Гаджиева З.Г.', room: '306' }
+                        }
+                    },
+                    { type: 'meal', start: '13:35', end: '13:50', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 8, start: '13:50', end: '14:30', subject: 'История', teacher: 'Колтышева Е.Н.', room: '324' },
+                    { type: 'lesson', num: 9, start: '14:40', end: '15:20', subject: 'Рус. язык', teacher: 'Ендураева В.С.', room: '326', canteen: '15:15–15:30 столовая' },
+                    {
+                        type: 'lesson', num: 10, start: '15:30', end: '16:10', subject: 'Информ.', splitKey: 'info',
+                        groups: {
+                            ostroumova: { teacher: 'Остроумова О.В.', room: '327' },
+                            klyuchnikova: { teacher: 'Ключникова Л.М.', room: '329' }
+                        }
+                    },
+                    { type: 'lesson', num: 11, start: '16:20', end: '17:00', subject: 'Литерат', teacher: 'Ендураева В.С.', room: '326' },
+                    { type: 'lesson', num: 12, start: '17:10', end: '17:50', subject: 'Геометрия', teacher: 'Расулов Р.А.', room: '319.1' }
+                ]
+            },
+            5: {
+                short: 'Пт',
+                full: 'Пятница',
+                items: [
+                    { type: 'meal', start: '13:35', end: '13:50', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    {
+                        type: 'lesson', num: 8, start: '13:50', end: '14:30', subject: 'Англ. яз', splitKey: 'english',
+                        groups: {
+                            borzenko: { teacher: 'Борзенко Ю.С.', room: '221.1' },
+                            gadzhieva: { teacher: 'Гаджиева З.Г.', room: '306' }
+                        }
+                    },
+                    { type: 'lesson', num: 9, start: '14:40', end: '15:20', subject: 'Биология', teacher: 'Дмитриева Е.Б.', room: '127', canteen: '15:15–15:30 столовая' },
+                    { type: 'lesson', num: 10, start: '15:30', end: '16:10', subject: 'География', teacher: 'Марченко Е.В.', room: '317' },
+                    { type: 'lesson', num: 11, start: '16:20', end: '17:00', subject: 'Рус. язык', teacher: 'Ендураева В. С.', room: '326' },
+                    { type: 'lesson', num: 12, start: '17:10', end: '17:50', subject: 'Алгебра', teacher: 'Расулов Р.А.', room: '319.1' },
+                    {
+                        type: 'lesson', num: 13, start: '17:55', end: '18:35', subject: 'Информ.', splitKey: 'info',
+                        groups: {
+                            klyuchnikova: { teacher: 'Ключникова Л.М.', room: '329' },
+                            ostroumova: { teacher: 'Остроумова О.В.', room: '327' }
+                        }
+                    }
+                ]
+            }
+        };
+
+        let selectedDay = 1;
+        let preferences = {
+            trud: 'all',
+            english: 'all',
+            info: 'all'
+        };
+
+        function getNow() {
+            return new Date();
+        }
+
+        function timeToSeconds(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 3600 + m * 60;
+        }
+
+        function formatCountdown(totalSeconds) {
+            if (totalSeconds < 0) totalSeconds = 0;
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            if (h > 0) {
+                return `${h} ч ${String(m).padStart(2, '0')} мин ${String(s).padStart(2, '0')} сек`;
+            }
+            return `${String(m).padStart(2, '0')} мин ${String(s).padStart(2, '0')} сек`;
+        }
+
+        function resolveLessonDetails(item) {
+            if (!item.splitKey) {
+                return { teacher: item.teacher || '', room: item.room || '' };
+            }
+            const pref = preferences[item.splitKey];
+            if (pref && pref !== 'all' && item.groups[pref]) {
+                return {
+                    teacher: item.groups[pref].teacher,
+                    room: item.groups[pref].room
+                };
+            }
+            const entries = Object.values(item.groups);
+            return {
+                teacher: entries.map(g => `${g.teacher} (${g.room})`).join(' / '),
+                room: entries.map(g => g.room).join(' / ')
+            };
+        }
+
+        function loadPreferences() {
+            try {
+                const saved = localStorage.getItem('schedule_7v_prefs');
+                if (saved) {
+                    preferences = { ...preferences, ...JSON.parse(saved) };
+                }
+                const savedTheme = localStorage.getItem('schedule_7v_theme');
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+
+            document.getElementById('pref-trud').value = preferences.trud;
+            document.getElementById('pref-english').value = preferences.english;
+            document.getElementById('pref-info').value = preferences.info;
+        }
+
+        function savePreferences() {
+            preferences.trud = document.getElementById('pref-trud').value;
+            preferences.english = document.getElementById('pref-english').value;
+            preferences.info = document.getElementById('pref-info').value;
+            try {
+                localStorage.setItem('schedule_7v_prefs', JSON.stringify(preferences));
+            } catch (e) {}
+            renderSchedule();
+            updateLiveStatus();
+        }
+
+        function toggleSettings() {
+            document.getElementById('settings-panel').classList.toggle('hidden');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            try {
+                localStorage.setItem('schedule_7v_theme', html.classList.contains('dark') ? 'dark' : 'light');
+            } catch (e) {}
+        }
+
+        function getTodaySchoolDay(now) {
+            const jsDay = now.getDay();
+            if (jsDay >= 1 && jsDay <= 5) return jsDay;
+            return 1;
+        }
+
+        function renderDayTabs() {
+            const container = document.getElementById('day-tabs');
+            const now = getNow();
+            const realSchoolDay = now.getDay();
+
+            container.innerHTML = '';
+            for (let d = 1; d <= 5; d++) {
+                const dayObj = SCHEDULE_DATA[d];
+                const isSelected = d === selectedDay;
+                const isToday = d === realSchoolDay;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tab-btn' + (isSelected ? ' active' : '');
+                btn.onclick = () => {
+                    selectedDay = d;
+                    renderDayTabs();
+                    renderSchedule();
+                };
+                btn.innerHTML = `
+                    <span>${dayObj.short}</span>
+                    <span class="today-dot" style="${isToday ? '' : 'opacity:0'}"></span>
+                `;
+                container.appendChild(btn);
+            }
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-list');
+            const dayData = SCHEDULE_DATA[selectedDay];
+            const now = getNow();
+            const isViewingToday = now.getDay() === selectedDay;
+            const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+            container.innerHTML = '';
+
+            dayData.items.forEach((item) => {
+                const startSec = timeToSeconds(item.start);
+                const endSec = timeToSeconds(item.end);
+                const isActive = isViewingToday && nowSec >= startSec && nowSec < endSec;
+                const isPast = isViewingToday && nowSec >= endSec;
+
+                const card = document.createElement('div');
+
+                if (item.type === 'meal' || item.type === 'event') {
+                    const isMeal = item.type === 'meal';
+                    card.className = `card ${isMeal ? 'meal' : 'event'}${isActive ? ' active-now' : ''}${isPast ? ' past-item' : ''}`;
+                    card.innerHTML = `
+                        <div class="card-left">
+                            <div class="${isMeal ? 'meal-icon' : 'event-icon'}">${isMeal ? '🍽️' : '📢'}</div>
+                            <div>
+                                <div class="title-row">
+                                    <span class="card-title">${item.title}</span>
+                                    ${isActive ? '<span class="now-chip">Сейчас</span>' : ''}
+                                </div>
+                                <div class="card-time">${item.start} – ${item.end}</div>
+                            </div>
+                        </div>
+                        <span class="room-tag">${item.room}</span>
+                    `;
+                    container.appendChild(card);
+                    return;
+                }
+
+                const details = resolveLessonDetails(item);
+                card.className = `card${isActive ? ' active-now' : ''}${isPast ? ' past-item' : ''}`;
+
+                const canteenHtml = item.canteen
+                    ? `<span class="canteen-tag">🍲 ${item.canteen}</span>`
+                    : '';
+
+                card.innerHTML = `
+                    <div class="card-left">
+                        <div class="num-badge">
+                            <strong>${item.num}</strong>
+                            <span>урок</span>
+                        </div>
+                        <div style="min-width:0">
+                            <div class="title-row">
+                                <span class="card-title">${item.subject}</span>
+                                ${isActive ? '<span class="now-chip">Идёт урок</span>' : ''}
+                            </div>
+                            <div class="card-time">${item.start} – ${item.end}</div>
+                            ${details.teacher ? `<div class="card-teacher">${details.teacher}</div>` : ''}
+                            ${canteenHtml}
+                        </div>
+                    </div>
+                    ${details.room ? `<span class="room-tag">каб. ${details.room}</span>` : ''}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function updateLiveStatus() {
+            const now = getNow();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('live-clock').textContent = `${h}:${m}:${s}`;
+
+            const dateFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+            const formattedDate = dateFormatter.format(now);
+            document.getElementById('current-date-label').textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+
+            const jsDay = now.getDay();
+            const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+            const badgeText = document.getElementById('status-badge-text');
+            const roomBadge = document.getElementById('status-room-badge');
+            const statusTitle = document.getElementById('status-title');
+            const statusSubtitle = document.getElementById('status-subtitle');
+            const timerBox = document.getElementById('status-timer-box');
+            const timerLabel = document.getElementById('timer-label');
+            const timerValue = document.getElementById('timer-value');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+
+            if (jsDay === 0 || jsDay === 6) {
+                badgeText.textContent = 'Выходной день';
+                roomBadge.classList.add('hidden');
+                statusTitle.textContent = 'Сегодня уроков нет 🎉';
+                statusSubtitle.textContent = 'В понедельник начало в 13:15 (льготное питание) или в 13:30 (Разговоры о важном)';
+                timerBox.classList.add('hidden');
+                return;
+            }
+
+            const todaySchedule = SCHEDULE_DATA[jsDay];
+            const lessonsOnly = todaySchedule.items.filter(i => i.type === 'lesson');
+            const allEvents = todaySchedule.items;
+
+            const firstEvent = allEvents[0];
+            const firstLesson = lessonsOnly[0];
+            const lastLesson = lessonsOnly[lessonsOnly.length - 1];
+
+            const firstEventSec = timeToSeconds(firstEvent.start);
+            const firstLessonSec = timeToSeconds(firstLesson.start);
+            const lastLessonEndSec = timeToSeconds(lastLesson.end);
+
+            const currentLesson = lessonsOnly.find(l => nowSec >= timeToSeconds(l.start) && nowSec < timeToSeconds(l.end));
+
+            if (currentLesson) {
+                const startSec = timeToSeconds(currentLesson.start);
+                const endSec = timeToSeconds(currentLesson.end);
+                const remaining = endSec - nowSec;
+                const progress = ((nowSec - startSec) / (endSec - startSec)) * 100;
+                const details = resolveLessonDetails(currentLesson);
+
+                badgeText.textContent = `Сейчас идёт ${currentLesson.num} урок`;
+                if (details.room) {
+                    roomBadge.textContent = `Каб. ${details.room}`;
+                    roomBadge.classList.remove('hidden');
+                } else {
+                    roomBadge.classList.add('hidden');
+                }
+
+                statusTitle.textContent = currentLesson.subject;
+                statusSubtitle.textContent = `${currentLesson.start} – ${currentLesson.end}${details.teacher ? ' • ' + details.teacher : ''}`;
+
+                timerBox.classList.remove('hidden');
+                timerLabel.textContent = 'До звонка с урока:';
+                timerValue.textContent = formatCountdown(remaining);
+                progressContainer.classList.remove('hidden');
+                progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+                return;
+            }
+
+            if (nowSec < firstLessonSec) {
+                const details = resolveLessonDetails(firstLesson);
+                const isMealNow = firstEvent.type === 'meal' && nowSec >= firstEventSec && nowSec < timeToSeconds(firstEvent.end);
+
+                badgeText.textContent = isMealNow ? 'Сейчас льготное питание' : 'До начала уроков';
+                if (details.room) {
+                    roomBadge.textContent = `Каб. ${details.room}`;
+                    roomBadge.classList.remove('hidden');
+                } else {
+                    roomBadge.classList.add('hidden');
+                }
+
+                statusTitle.textContent = `Первый урок: ${firstLesson.subject}`;
+                statusSubtitle.textContent = `Начало в ${firstLesson.start} (${firstLesson.num} урок)${firstEvent.type === 'meal' ? ' • Питание в ' + firstEvent.start : ''}`;
+
+                timerBox.classList.remove('hidden');
+                timerLabel.textContent = 'До начала 1-го урока:';
+                timerValue.textContent = formatCountdown(firstLessonSec - nowSec);
+                progressContainer.classList.add('hidden');
+                return;
+            }
+
+            if (nowSec >= lastLessonEndSec) {
+                badgeText.textContent = 'Учебный день завершён';
+                roomBadge.classList.add('hidden');
+                statusTitle.textContent = 'Уроки на сегодня закончились! ✨';
+                const nextDayNum = jsDay < 5 ? jsDay + 1 : 1;
+                const nextDayObj = SCHEDULE_DATA[nextDayNum];
+                const nextFirstLesson = nextDayObj.items.find(i => i.type === 'lesson');
+                statusSubtitle.textContent = `Следующий день (${nextDayObj.full}): первый урок в ${nextFirstLesson.start} (${nextFirstLesson.subject})`;
+                timerBox.classList.add('hidden');
+                return;
+            }
+
+            const nextLesson = lessonsOnly.find(l => timeToSeconds(l.start) > nowSec);
+            const prevLessons = lessonsOnly.filter(l => timeToSeconds(l.end) <= nowSec);
+            const prevLesson = prevLessons[prevLessons.length - 1];
+            const activeSpecial = allEvents.find(e => e.type !== 'lesson' && nowSec >= timeToSeconds(e.start) && nowSec < timeToSeconds(e.end));
+
+            if (nextLesson) {
+                const nextStartSec = timeToSeconds(nextLesson.start);
+                const prevEndSec = prevLesson ? timeToSeconds(prevLesson.end) : nowSec;
+                const remaining = nextStartSec - nowSec;
+                const progress = ((nowSec - prevEndSec) / (nextStartSec - prevEndSec)) * 100;
+                const details = resolveLessonDetails(nextLesson);
+
+                badgeText.textContent = activeSpecial ? activeSpecial.title : 'Сейчас перемена';
+                if (details.room) {
+                    roomBadge.textContent = `След. каб. ${details.room}`;
+                    roomBadge.classList.remove('hidden');
+                } else {
+                    roomBadge.classList.add('hidden');
+                }
+
+                statusTitle.textContent = `Следующий: ${nextLesson.subject}`;
+                statusSubtitle.textContent = `${nextLesson.num} урок в ${nextLesson.start}${details.teacher ? ' • ' + details.teacher : ''}`;
+
+                timerBox.classList.remove('hidden');
+                timerLabel.textContent = 'До звонка на урок:';
+                timerValue.textContent = formatCountdown(remaining);
+                progressContainer.classList.remove('hidden');
+                progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+            }
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPreferences();
+            selectedDay = getTodaySchoolDay(getNow());
+            renderDayTabs();
+            renderSchedule();
+            updateLiveStatus();
+
+            setInterval(() => {
+                updateLiveStatus();
+                if (getNow().getSeconds() === 0) {
+                    renderSchedule();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
